@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starfruit Express | Restaurant Finder</title>
+    <meta
+      name="description"
+      content="Find restaurants by city using Yelp data via Starfruit Express."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-one" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container">
+        <p class="eyebrow">Technical Challenge UI Preview</p>
+        <h1>Starfruit Express</h1>
+        <p class="subtitle">City-based restaurant finder powered by Yelp API</p>
+        <div class="hero-chips" aria-hidden="true">
+          <span class="chip">Vanilla JS</span>
+          <span class="chip">Express Proxy</span>
+          <span class="chip">Yelp v3</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="search-panel" aria-labelledby="search-title">
+        <h2 id="search-title">Search Restaurants</h2>
+        <form id="search-form" class="search-form" novalidate>
+          <label for="city-input" class="label">City</label>
+          <div class="search-row">
+            <input
+              id="city-input"
+              name="city"
+              type="text"
+              inputmode="text"
+              autocomplete="address-level2"
+              placeholder="e.g. Chicago, San Francisco, Toronto"
+              required
+              aria-describedby="city-help"
+            />
+            <button id="search-btn" type="submit">Search</button>
+          </div>
+          <p id="city-help" class="helper-text">
+            Enter a city name to preview where results will appear.
+          </p>
+          <div class="quick-hints">
+            <span class="hint">Try: Chicago</span>
+            <span class="hint">Try: San Francisco</span>
+            <span class="hint">Try: Toronto</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-panel" aria-live="polite" aria-atomic="true">
+        <div id="loading-state" class="state hidden" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading restaurants...</p>
+        </div>
+
+        <div id="error-state" class="state state-error hidden" role="alert">
+          <p>Something went wrong. Please try again.</p>
+        </div>
+
+        <div id="empty-state" class="state state-empty">
+          <p>
+            No results yet. Submit a city above and restaurant cards will appear
+            here.
+          </p>
+        </div>
+
+        <div id="results-meta" class="results-meta hidden">
+          <div class="results-headline">
+            <h2>Restaurants</h2>
+            <span class="results-count">0 matches</span>
+          </div>
+          <p class="results-caption">Showing nearby matches for your selected city</p>
+        </div>
+
+        <ul id="results-list" class="results-grid hidden" aria-label="Restaurant results">
+          <li class="restaurant-card">
+            <div class="card-top">
+              <h3>Sample Restaurant</h3>
+              <p class="rating">4.5</p>
+            </div>
+            <p class="address">123 Main St, Sample City</p>
+            <p class="coords">Lat: 37.7749, Lng: -122.4194</p>
+          </li>
+          <li class="restaurant-card">
+            <div class="card-top">
+              <h3>Another Sample Spot</h3>
+              <p class="rating">4.0</p>
+            </div>
+            <p class="address">456 Market Ave, Sample City</p>
+            <p class="coords">Lat: 37.7821, Lng: -122.4104</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Built for the Starfruit Express technical challenge.</p>
+      </div>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

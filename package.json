@@ -1,0 +1,26 @@
+{
+  "name": "starfruit-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "City-based restaurant search using the Yelp API (technical challenge)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test src/services/yelpService.test.js src/utils/validator.test.js src/routes/yelp.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "compression": "^1.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "supertest": "^7.2.2"
+  }
+}
