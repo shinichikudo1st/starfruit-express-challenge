@@ -1,6 +1,6 @@
 # Starfruit Express - Yelp Restaurant Finder
 
-🚀 **Live Demo**: [Coming Soon - Will be deployed on Railway/Render]
+🚀 **Live Demo**: [Add your Render/Railway URL here]
 
 ---
 
@@ -63,26 +63,30 @@ NODE_ENV=development
 
 ---
 
-## Approach & Design Decisions
+## Approach 
 
-This application uses a simple client-server architecture where the Express backend acts as a secure proxy to the Yelp API, preventing CORS issues and keeping the API key hidden from the client. The frontend uses vanilla JavaScript for DOM manipulation and fetch API for HTTP requests, keeping dependencies minimal. To ensure location accuracy, the app uses Yelp's Geocoding API to validate city names and enforces a 5-mile search radius centered on the city's coordinates, filtering out irrelevant results. The UI provides immediate feedback for loading states, errors, and empty results to enhance user experience.
+I built this as a small client-server app using vanilla JavaScript on the frontend and Node.js/Express on the backend.  
+The backend acts as a Yelp proxy so the API key stays secure and CORS is handled cleanly.  
+For accuracy, the server resolves city coordinates first, then searches restaurants within a 5-mile radius and returns normalized fields for the UI.  
+I kept the code intentionally simple: focused functions, minimal dependencies, and clear request/response flow.  
+The interface prioritizes practical feedback with loading, empty, and error states so users always understand what is happening.
 
 ---
 
 ## Handling Accuracy & Edge Cases
 
 **Location Accuracy:**
-- City names are geocoded to exact coordinates before searching restaurants
-- Search radius is limited to 5 miles (8000 meters) from city center
-- Results outside city boundaries are filtered out on the server side
+- City names are resolved to coordinates before restaurant search
+- Search radius is capped at 5 miles (8000 meters) from the city center
+- Results are queried by `latitude`/`longitude` + `radius` to keep city relevance tight
 
 **Edge Cases Handled:**
-- Invalid or non-existent city names (displays user-friendly error)
-- API rate limiting and network failures (retry logic with exponential backoff)
-- Empty search results (clear messaging to user)
-- Malformed input (trimming, validation before API call)
-- Missing or incomplete restaurant data (graceful degradation with fallback values)
-- API key errors (clear setup instructions)
+- Empty or missing city input returns validation errors
+- Overly long or malformed city input is rejected safely
+- Invalid/non-specific locations return user-friendly API feedback
+- Rate limiting and transient upstream failures are retried once, then surfaced clearly
+- Timeout and connectivity issues show actionable messages
+- Missing restaurant fields (like image/coordinates) degrade gracefully with fallbacks
 
 ---
 
